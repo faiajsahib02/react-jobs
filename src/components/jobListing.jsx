@@ -1,0 +1,31 @@
+﻿import React from 'react'
+
+const JobListing = ({ job }) => {
+  if (!job) return null
+  return (
+    <div className="bg-white rounded-xl shadow-md relative">
+      <div className="p-4">
+        <div className="mb-4">
+          <div className="text-gray-600 my-2">{job.type}</div>
+          <h3 className="text-xl font-bold">{job.title}</h3>
+        </div>
+        <div className="mb-5">{job.description}</div>
+        <h3 className="text-indigo-500 mb-2">${job.salary}</h3>
+        <div className="border border-gray-200 mb-5"></div>
+        <div className="flex justify-between items-center">
+          <div className="text-orange-700">
+            <i className="fa-solid fa-location-dot text-lg"></i> {job.location}
+          </div>
+          <a
+            href={`/jobs/${job.id}`}
+            className="h-[36px] bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md text-center text-sm"
+          >
+            Read More
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default JobListing
